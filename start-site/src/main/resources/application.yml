@@ -2032,9 +2032,9 @@ initializr:
           artifact-id: mcp-server-security
           description: Provides security for Spring AI's MCP server and client, and for the OAuth2 Authorization Server.
           starter: false
-          compatibilityRange: "[4.0.0,4.2.0-M1)"
+          compatibilityRange: "[4.0.0,4.3.0-M1)"
           mappings:
-            - compatibilityRange: "[4.0.0,4.2.0-M1)"
+            - compatibilityRange: "[4.0.0,4.3.0-M1)"
               version: 0.1.14
           links:
             - rel: reference
