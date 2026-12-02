@@ -1195,6 +1195,16 @@ initializr:
             - rel: sample
               href: https://github.com/spring-projects/spring-grpc/tree/main/samples
               description: Various sample apps using Spring gRPC
+        - name: Stream Source [Experimental]
+          id: stream-source
+          groupId: io.spring.streamsource
+          artifactId: stream-source
+          version: 0.8.0
+          description: Building blocks for virtual-thread friendly data streaming.
+          starter: false
+          links:
+            - rel: reference
+              href: https://github.com/spring-projects-experimental/stream-source#overview
     - name: Ops
       content:
         - name: Spring Boot Actuator
