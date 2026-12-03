@@ -50,6 +50,27 @@ class SpringPulsarProjectGenerationConfigurationTests extends AbstractExtensionT
 	}
 
 	@Nested
+	class HelpDocumentTests {
+
+		@Test
+		void deprecationWarningAdded() {
+			ProjectRequest request = createProjectRequest("pulsar");
+			assertThat(helpDocument(request)).lines()
+				.containsSubsequence("# Read Me First",
+						"* Spring for Apache Pulsar 2.0.8 is the final release from the Spring team. "
+								+ "Development continues as Apache Pulsar support for Spring in the Apache Pulsar project. "
+								+ "See the [migration guide](https://pulsar.apache.org/pulsar-spring/reference/migration.html).");
+		}
+
+		@Test
+		void deprecationWarningNotAddedWithoutPulsar() {
+			ProjectRequest request = createProjectRequest("web");
+			assertThat(helpDocument(request)).doesNotContain("Apache Pulsar");
+		}
+
+	}
+
+	@Nested
 	class DockerComposeConfigurationTests {
 
 		@Test

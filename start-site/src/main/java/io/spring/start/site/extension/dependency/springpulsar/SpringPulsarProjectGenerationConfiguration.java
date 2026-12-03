@@ -30,6 +30,7 @@ import org.springframework.core.type.AnnotatedTypeMetadata;
  * Configuration for generation of projects that depend on Pulsar.
  *
  * @author Chris Bono
+ * @author Moritz Halbritter
  */
 @ProjectGenerationConfiguration
 @Conditional(OnPulsarDependencyCondition.class)
@@ -50,6 +51,11 @@ class SpringPulsarProjectGenerationConfiguration {
 	ComposeFileCustomizer pulsarComposeFileCustomizer(DockerServiceResolver serviceResolver) {
 		return (composeFile) -> serviceResolver.doWith("pulsar",
 				(service) -> composeFile.services().add("pulsar", service));
+	}
+
+	@Bean
+	SpringPulsarHelpDocumentCustomizer pulsarHelpDocumentCustomizer() {
+		return new SpringPulsarHelpDocumentCustomizer();
 	}
 
 	static class OnPulsarDependencyCondition extends ProjectGenerationCondition {
