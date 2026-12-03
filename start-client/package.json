@@ -157,7 +157,8 @@
     "js-yaml": "^4.2.0",
     "serialize-javascript": "^7.0.3",
     "tmp": "^0.2.4",
-    "uuid": "^11.1.1"
+    "uuid": "^11.1.1",
+    "websocket-driver": "^0.8.0"
   },
   "on-save": {
     "**/*.{ts,tsx,js}": "import-sort --write",
