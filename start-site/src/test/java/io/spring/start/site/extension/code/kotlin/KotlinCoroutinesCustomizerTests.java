@@ -29,7 +29,7 @@ class KotlinCoroutinesCustomizerTests extends AbstractExtensionTests {
 			.hasDependency("org.jetbrains.kotlinx", "kotlinx-coroutines-reactor")
 			.hasDependency("org.jetbrains.kotlinx", "kotlinx-coroutines-test", null, "test");
 		assertThat(helpDocument(request)).contains(
-				"* [Coroutines section of the Spring Framework Documentation](https://docs.spring.io/spring-framework/reference/7.0.8/languages/kotlin/coroutines.html)");
+				"* [Coroutines section of the Spring Framework Documentation](https://docs.spring.io/spring-framework/reference/7.1.0/languages/kotlin/coroutines.html)");
 	}
 
 	@Test

@@ -23,7 +23,7 @@ public enum SupportedBootVersion {
 	/**
 	 * 4.2.0.
 	 */
-	V4_2("4.2.0-SNAPSHOT");
+	V4_2("4.2.0");
 
 	private final String version;
 
@@ -45,7 +45,7 @@ public enum SupportedBootVersion {
 	 * @return the latest supported Spring Boot version
 	 */
 	public static SupportedBootVersion latest() {
-		return V4_1;
+		return V4_2;
 	}
 
 }

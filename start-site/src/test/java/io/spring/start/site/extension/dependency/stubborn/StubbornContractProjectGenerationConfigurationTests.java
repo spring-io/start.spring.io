@@ -21,6 +21,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  */
 class StubbornContractProjectGenerationConfigurationTests extends AbstractExtensionTests {
 
+	private static final SupportedBootVersion BOOT_VERSION = SupportedBootVersion.V4_1;
+
 	private static final String VERIFIER = "stubborn-contract-verifier";
 
 	private static final String STUB_RUNNER = "stubborn-contract-stub-runner";
@@ -31,7 +33,7 @@ class StubbornContractProjectGenerationConfigurationTests extends AbstractExtens
 
 	@Test
 	void mavenContractsDirectoryIsCreated() {
-		ProjectRequest request = createProjectRequest("web", VERIFIER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "web", VERIFIER);
 		request.setType("maven-project");
 		ProjectStructure structure = generateProject(request);
 		assertThat(structure.getProjectDirectory().resolve(MAVEN_CONTRACTS_DIRECTORY)).isDirectory();
@@ -39,7 +41,7 @@ class StubbornContractProjectGenerationConfigurationTests extends AbstractExtens
 
 	@Test
 	void mavenContractsDirectoryIsNotCreatedWithoutVerifier() {
-		ProjectRequest request = createProjectRequest("web", STUB_RUNNER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "web", STUB_RUNNER);
 		request.setType("maven-project");
 		ProjectStructure structure = generateProject(request);
 		assertThat(structure.getProjectDirectory().resolve(MAVEN_CONTRACTS_DIRECTORY)).doesNotExist();
@@ -47,7 +49,7 @@ class StubbornContractProjectGenerationConfigurationTests extends AbstractExtens
 
 	@Test
 	void gradleContractsDirectoryIsCreated() {
-		ProjectRequest request = createProjectRequest("web", VERIFIER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "web", VERIFIER);
 		request.setType("gradle-project");
 		ProjectStructure structure = generateProject(request);
 		assertThat(structure.getProjectDirectory().resolve(GRADLE_CONTRACTS_DIRECTORY)).isDirectory();
@@ -55,7 +57,7 @@ class StubbornContractProjectGenerationConfigurationTests extends AbstractExtens
 
 	@Test
 	void gradleContractsDirectoryIsNotCreatedWithoutVerifier() {
-		ProjectRequest request = createProjectRequest("web", STUB_RUNNER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "web", STUB_RUNNER);
 		request.setType("gradle-project");
 		ProjectStructure structure = generateProject(request);
 		assertThat(structure.getProjectDirectory().resolve(GRADLE_CONTRACTS_DIRECTORY)).doesNotExist();
@@ -63,7 +65,7 @@ class StubbornContractProjectGenerationConfigurationTests extends AbstractExtens
 
 	@Test
 	void mavenPluginIsAdded() {
-		ProjectRequest request = createProjectRequest("web", VERIFIER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "web", VERIFIER);
 		assertThat(mavenPom(request)).hasDependency(getDependency(VERIFIER))
 			.hasText("/project/build/plugins/plugin[1]/groupId", "sh.stubborn")
 			.hasText("/project/build/plugins/plugin[1]/artifactId", "stubborn-contract-maven-plugin")
@@ -74,13 +76,13 @@ class StubbornContractProjectGenerationConfigurationTests extends AbstractExtens
 
 	@Test
 	void mavenPluginIsNotAddedWithoutVerifier() {
-		ProjectRequest request = createProjectRequest("web", STUB_RUNNER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "web", STUB_RUNNER);
 		assertThat(mavenPom(request)).doesNotContain("stubborn-contract-maven-plugin");
 	}
 
 	@Test
 	void mavenUsesWebTestClientWithWebFlux() {
-		ProjectRequest request = createProjectRequest("webflux", VERIFIER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "webflux", VERIFIER);
 		Dependency webTestClient = Dependency.withId("rest-assured-spring-web-test-client", "io.rest-assured",
 				"spring-web-test-client");
 		webTestClient.setScope(Dependency.SCOPE_TEST);
@@ -92,13 +94,13 @@ class StubbornContractProjectGenerationConfigurationTests extends AbstractExtens
 
 	@Test
 	void mavenWebTestClientIsNotAddedWithoutWebFlux() {
-		ProjectRequest request = createProjectRequest("web", VERIFIER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "web", VERIFIER);
 		assertThat(mavenPom(request)).doesNotContain("spring-web-test-client");
 	}
 
 	@Test
 	void gradlePluginIsAdded() {
-		ProjectRequest request = createProjectRequest("web", VERIFIER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "web", VERIFIER);
 		assertThat(gradleBuild(request)).hasPlugin("sh.stubborn.contract", stubbornVersion())
 			.doesNotContain("contracts {")
 			.doesNotContain("contractTest");
@@ -106,19 +108,19 @@ class StubbornContractProjectGenerationConfigurationTests extends AbstractExtens
 
 	@Test
 	void gradlePluginIsNotAddedWithoutVerifier() {
-		ProjectRequest request = createProjectRequest("web", STUB_RUNNER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "web", STUB_RUNNER);
 		assertThat(gradleBuild(request)).doesNotContain("sh.stubborn.contract");
 	}
 
 	@Test
 	void gradleGroovyDslUsesWebTestClientWithWebFlux() {
-		ProjectRequest request = createProjectRequest("webflux", VERIFIER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "webflux", VERIFIER);
 		assertThat(gradleBuild(request)).containsSubsequence("contracts {", "testMode = 'WebTestClient'");
 	}
 
 	@Test
 	void gradleKotlinDslUsesWebTestClientWithWebFlux() {
-		ProjectRequest request = createProjectRequest("webflux", VERIFIER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "webflux", VERIFIER);
 		assertThat(gradleKotlinDslBuild(request)).hasPlugin("sh.stubborn.contract", stubbornVersion())
 			.contains("import sh.stubborn.contract.verifier.config.TestMode")
 			.containsSubsequence("contracts {", "testMode = TestMode.WEBTESTCLIENT");
@@ -126,12 +128,12 @@ class StubbornContractProjectGenerationConfigurationTests extends AbstractExtens
 
 	@Test
 	void gradleWebTestClientIsAddedWithWebFlux() {
-		ProjectRequest request = createProjectRequest("webflux", VERIFIER);
+		ProjectRequest request = createProjectRequest(BOOT_VERSION, "webflux", VERIFIER);
 		assertThat(gradleBuild(request)).contains("testImplementation 'io.rest-assured:spring-web-test-client'");
 	}
 
 	private String stubbornVersion() {
-		return getBom("stubborn-contract", SupportedBootVersion.latest().getVersion()).getVersion();
+		return getBom("stubborn-contract", BOOT_VERSION.getVersion()).getVersion();
 	}
 
 }
