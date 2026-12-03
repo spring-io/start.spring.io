@@ -2049,6 +2049,20 @@ initializr:
           links:
             - rel: reference
               href: https://github.com/spring-ai-community/mcp-security?tab=readme-ov-file#mcp-security
+        - name: Spring AI Agent [Experimental]
+          id: spring-ai-agent
+          group-id: org.springframework.experimental.ai
+          artifact-id: spring-ai-agent
+          description: Agentic abstraction for Spring AI.
+          bom: spring-ai
+          starter: false
+          compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+          mappings:
+            - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+              version: 0.8.0
+          links:
+            - rel: reference
+              href: https://github.com/spring-projects-experimental/spring-ai-agent#spring-ai-agent
         - name: Milvus Vector Database
           id: spring-ai-vectordb-milvus
           group-id: org.springframework.ai
