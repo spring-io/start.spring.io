@@ -15,6 +15,7 @@ jobs:
   build:
     name: Build and deploy
     runs-on: ubuntu-latest
+    if: ${{ github.repository == 'spring-io/start.spring.io' }}
     timeout-minutes: 60
     steps:
       - name: Check out
