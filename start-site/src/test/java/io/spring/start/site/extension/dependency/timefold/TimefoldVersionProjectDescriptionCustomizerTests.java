@@ -23,15 +23,15 @@ class TimefoldVersionProjectDescriptionCustomizerTests extends AbstractExtension
 
 	@ParameterizedTest
 	@ValueSource(strings = { "17", "18", "19", "20" })
-	void java21IsRequiredWithBoot40(String jvmVersion) {
-		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_0, "timefold-solver");
+	void java21IsRequired(String jvmVersion) {
+		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_1, "timefold-solver");
 		request.setJavaVersion(jvmVersion);
 		assertThat(mavenPom(request)).hasProperty("java.version", "21");
 	}
 
 	@Test
 	void warningAddedWhenJavaVersionIsRaised() {
-		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_0, "timefold-solver");
+		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_1, "timefold-solver");
 		request.setJavaVersion("17");
 		assertThat(helpDocument(request)).lines()
 			.containsSubsequence("# Read Me First",
@@ -40,8 +40,8 @@ class TimefoldVersionProjectDescriptionCustomizerTests extends AbstractExtension
 
 	@ParameterizedTest
 	@ValueSource(strings = { "21", "25", "27" })
-	void java21OrLaterIsLeftAsIsWithBoot40(String jvmVersion) {
-		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_0, "timefold-solver");
+	void java21OrLaterIsLeftAsIs(String jvmVersion) {
+		ProjectRequest request = createProjectRequest(SupportedBootVersion.V4_1, "timefold-solver");
 		request.setJavaVersion(jvmVersion);
 		assertThat(mavenPom(request)).hasProperty("java.version", jvmVersion);
 	}
