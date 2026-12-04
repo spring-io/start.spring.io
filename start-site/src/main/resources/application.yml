@@ -194,8 +194,8 @@ initializr:
         artifactId: timefold-solver-bom
         versionProperty: timefold-solver.version
         mappings:
-          - compatibilityRange: "[4.0.0,4.2.0-M1)"
-            version: 2.8.0
+          - compatibilityRange: "[4.0.0,4.3.0-M1)"
+            version: 2.9.0
       vaadin:
         groupId: com.vaadin
         artifactId: vaadin-bom
@@ -2372,7 +2372,7 @@ initializr:
               href: https://docs.spring.io/spring-ai/reference/api/etl-pipeline.html
         - name: Timefold Solver
           id: timefold-solver
-          compatibilityRange: "[4.0.0,4.2.0-M1)"
+          compatibilityRange: "[4.0.0,4.3.0-M1)"
           groupId: ai.timefold.solver
           artifactId: timefold-solver-spring-boot-starter
           description: AI solver to optimize operations and scheduling.
