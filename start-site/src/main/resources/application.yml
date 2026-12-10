@@ -202,7 +202,7 @@ initializr:
         versionProperty: vaadin.version
         mappings:
           - compatibilityRange: "[4.1.0,4.3.0-M1)"
-            version: 25.3.7
+            version: 25.3.8
     platform:
       compatibilityRange: "4.0.0"
     repositories:
