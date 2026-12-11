@@ -96,6 +96,8 @@ initializr:
         mappings:
           - compatibilityRange: "[4.0.0,4.1.0-M1)"
             version: 3.0.0
+          - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
+            version: 3.1.1
       solace-spring-cloud:
         groupId: com.solace.spring.cloud
         artifactId: solace-spring-cloud-bom
@@ -103,6 +105,8 @@ initializr:
         mappings:
           - compatibilityRange: "[4.0.0,4.1.0-M1)"
             version: 6.0.0
+          - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
+            version: 6.1.1
       spring-ai:
         groupId: org.springframework.ai
         artifactId: spring-ai-bom
@@ -1068,7 +1072,7 @@ initializr:
         - name: Solace PubSub+
           bom: solace-spring-boot
           id: solace
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           description: Connect to a Solace PubSub+ Advanced Event Broker to publish, subscribe, request/reply and store/replay messages
           groupId: com.solace.spring.boot
           artifactId: solace-jms-spring-boot-starter
