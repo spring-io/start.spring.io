@@ -392,12 +392,12 @@ initializr:
               href: https://docs.spring.io/spring-session/reference/
         - name: Spring Session for Hazelcast
           id: session-hazelcast
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           description: Provides an API and a Hazelcast implementation for managing user session information.
           groupId: com.hazelcast.spring
           artifactId: hazelcast-spring-session
           mappings:
-            - compatibilityRange: "[4.0.0,4.1.0-M1)"
+            - compatibilityRange: "[4.0.0,4.2.0-M1)"
               version: 4.0.0
               starter: false
           links:
