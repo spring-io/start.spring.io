@@ -471,10 +471,12 @@ initializr:
           groupId: io.github.wimdeblauwe
           artifactId: htmx-spring-boot
           description: Build modern user interfaces with the simplicity and power of hypertext.
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           mappings:
             - compatibilityRange: "[4.0.0,4.1.0-M1)"
               version: 5.1.0
+            - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
+              version: 6.0.1
           links:
             - rel: reference
               href: https://github.com/wimdeblauwe/htmx-spring-boot
