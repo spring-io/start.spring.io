@@ -133,6 +133,8 @@ initializr:
         mappings:
           - compatibilityRange: "[4.0.0,4.1.0-M1)"
             version: 7.3.0
+          - compatibilityRange: "[4.1.0-M1,4.2.0-M1)"
+            version: 7.5.0
       spring-cloud-gcp:
         groupId: com.google.cloud
         artifactId: spring-cloud-gcp-dependencies
@@ -1753,7 +1755,7 @@ initializr:
               href: https://techdocs.broadcom.com/us/en/vmware-tanzu/spring/tanzu-spring/commercial/spring-tanzu/tanzu-spring-sdk-getting-started.html
     - name: Microsoft Azure
       bom: spring-cloud-azure
-      compatibilityRange: "[4.0.0,4.1.0-M1)"
+      compatibilityRange: "[4.0.0,4.2.0-M1)"
       content:
         - name: Azure Support
           id: azure-support
