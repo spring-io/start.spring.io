@@ -374,9 +374,9 @@ initializr:
           description: Provides an API and a Spring Data MongoDB implementation for managing user session information.
           groupId: org.mongodb
           artifactId: mongodb-spring-session
-          compatibilityRange: "[4.0.0,4.1.0-M1)"
+          compatibilityRange: "[4.0.0,4.2.0-M1)"
           mappings:
-            - compatibilityRange: "[4.0.0,4.1.0-M1)"
+            - compatibilityRange: "[4.0.0,4.2.0-M1)"
               version: 4.0.0
               starter: false
           links:
