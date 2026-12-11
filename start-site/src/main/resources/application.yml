@@ -1752,6 +1752,7 @@ initializr:
           description: The Tanzu Spring SDK is a Spring Boot BOM with optional libraries for exposing observability and using OpenFeature based feature flags in Tanzu Platform.
           groupId: com.vmware.tanzu.spring
           artifactId: tanzu-spring-starter
+          starter: false
           facets:
             - tanzu-spring-enterprise
           links:
