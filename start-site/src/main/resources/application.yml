@@ -217,8 +217,10 @@ initializr:
         artifactId: vaadin-bom
         versionProperty: vaadin.version
         mappings:
-          - compatibilityRange: "[4.1.0,4.3.0-M1)"
+          - compatibilityRange: "[4.1.0,4.2.0-M1)"
             version: 25.3.8
+          - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
+            version: 25.4.0
     platform:
       compatibilityRange: "4.0.0"
     repositories:
