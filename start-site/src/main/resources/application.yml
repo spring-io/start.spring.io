@@ -113,9 +113,9 @@ initializr:
         versionProperty: spring-ai.version
         mappings:
           - compatibilityRange: "[4.0.0,4.2.0-M1)"
-            version: 2.0.3
+            version: 2.0.4
           - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
-            version: 2.1.0
+            version: 2.1.1
       spring-cloud:
         groupId: org.springframework.cloud
         artifactId: spring-cloud-dependencies
