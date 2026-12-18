@@ -27,6 +27,9 @@ public class StartInitializrMetadataUpdateStrategy extends SpringIoInitializrMet
 
 	private static final Version MINIMUM_BOOT_VERSION = Version.parse("4.0.0");
 
+	// TODO Remove when dropping 4.0.x support
+	private static final String IGNORED_BOOT_VERSION = "4.0.12-SNAPSHOT";
+
 	public StartInitializrMetadataUpdateStrategy(RestClient restClient, JsonMapper jsonMapper) {
 		super(restClient, jsonMapper);
 	}
@@ -38,6 +41,9 @@ public class StartInitializrMetadataUpdateStrategy extends SpringIoInitializrMet
 	}
 
 	private boolean isCompatibleVersion(DefaultMetadataElement versionMetadata) {
+		if (IGNORED_BOOT_VERSION.equals(versionMetadata.getId())) {
+			return false;
+		}
 		Version version = Version.parse(versionMetadata.getId());
 		return version.compareTo(MINIMUM_BOOT_VERSION) >= 0;
 	}
