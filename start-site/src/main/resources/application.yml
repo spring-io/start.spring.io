@@ -2082,7 +2082,7 @@ initializr:
           compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
           mappings:
             - compatibilityRange: "[4.2.0-M1,4.3.0-M1)"
-              version: 0.8.0
+              version: 0.8.1
           links:
             - rel: reference
               href: https://github.com/spring-projects-experimental/spring-ai-agent#spring-ai-agent
