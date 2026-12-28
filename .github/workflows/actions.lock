@@ -7,7 +7,7 @@ workflows:
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
-        - 'azure/login@v3.1.0'
+        - 'azure/login@v3.1.1'
     '.github/workflows/build-on-windows.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
@@ -38,8 +38,8 @@ dependencies:
         commit: 'sha1-d1374f8ac74474200d16ef8ecee22c7ae7a51880'
         owner_id: 44036562
         repo_id: 196057608
-    'azure/login@v3.1.0':
-        ref: 'v3.1.0'
-        commit: 'sha1-a641126d1b8aa4d1fa005f4f92df94a3a4c4c906'
+    'azure/login@v3.1.1':
+        ref: 'v3.1.1'
+        commit: 'sha1-dd104cccd42cbd608de2c6d3d0c5822097a29b4e'
         owner_id: 6844498
         repo_id: 210798615
