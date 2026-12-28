@@ -47,7 +47,7 @@ jobs:
         run: ./mvnw --batch-mode --update-snapshots verify
 
       - name: Set up Azure
-        uses: azure/login@v3.1.0
+        uses: azure/login@v3.1.1
         with:
           creds: ${{ secrets.AZURE_CREDENTIALS_SPRING_ASA }}
 
